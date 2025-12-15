@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRIPTON | Audio & Visual Meister</title>
+    
+    <!-- Tailwind CSS (Design) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Noto Serif JP"', 'serif'],
+                    },
+                    colors: {
+                        amber: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            900: '#78350f',
+                        }
+                    },
+                    animation: {
+                        'ken-burns': 'kenBurns 20s ease-out infinite alternate',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        kenBurns: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #111827; /* gray-900 */
+            color: #e5e7eb; /* gray-200 */
+            overflow-x: hidden;
+        }
+
+        /* Scroll Reveal Utility Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Animation Classes */
+        #loader {
+            transition: transform 1s ease-in-out;
+        }
+        #loader.loaded {
+            transform: translateY(-100%);
+        }
+        
+        .loader-text {
+            transition: transform 1s ease-out, opacity 1s ease-out;
+        }
+        .loader-line {
+            transition: width 1s ease-out;
+        }
+        .loader-sub {
+            transition: opacity 0.7s ease-out;
+        }
+
+        /* Hero Text Animation */
+        .hero-text-enter {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+        .hero-text-enter.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 3D Tilt Effect Base */
+        .tilt-card {
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Opening Loading Screen -->
+    <div id="loader" class="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center">
+        <div class="relative overflow-hidden">
+            <span id="loader-brand" class="block text-4xl md:text-6xl font-serif font-bold text-white tracking-[0.3em] translate-y-10 opacity-0">
+                KRIPTON
+            </span>
+            <div id="loader-line" class="absolute bottom-0 left-0 h-[2px] bg-amber-500 w-0"></div>
+        </div>
+        <p id="loader-sub" class="mt-4 text-gray-500 text-xs tracking-widest uppercase opacity-0">
+            Audio & Visual Meister
+        </p>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-700 py-8 bg-transparent">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <span class="text-2xl font-serif tracking-widest font-bold text-white group-hover:text-amber-500 transition-colors duration-500">
+                    KRIPTON
+                </span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#philosophy" class="text-xs font-bold uppercase tracking-[0.2em] text-gray-300 hover:text-amber-500 transition-colors relative group">
+                    Philosophy
+                    <span class="absolute bottom-0 left-0 w-full h-[1px] bg-amber-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-right group-hover:origin-left"></span>
+                </a>
+                <a href="#products" class="text-xs font-bold uppercase tracking-[0.2em] text-gray-300 hover:text-amber-500 transition-colors relative group">
+                    Products
+                    <span class="absolute bottom-0 left-0 w-full h-[1px] bg-amber-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-right group-hover:origin-left"></span>
+                </a>
+                <a href="#accessories" class="text-xs font-bold uppercase tracking-[0.2em] text-gray-300 hover:text-amber-500 transition-colors relative group">
+                    Accessories
+                    <span class="absolute bottom-0 left-0 w-full h-[1px] bg-amber-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-right group-hover:origin-left"></span>
+                </a>
+                <a href="#showroom" class="text-xs font-bold uppercase tracking-[0.2em] text-gray-300 hover:text-amber-500 transition-colors relative group">
+                    Showroom
+                    <span class="absolute bottom-0 left-0 w-full h-[1px] bg-amber-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-right group-hover:origin-left"></span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-white hover:text-amber-500 transition-colors">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-gray-950/95 backdrop-blur-xl z-40 flex flex-col justify-center items-center gap-8 transition-all duration-500 opacity-0 pointer-events-none transform translate-x-full">
+        <a href="#philosophy" class="mobile-link text-2xl font-serif text-white hover:text-amber-500 tracking-widest">Philosophy</a>
+        <a href="#products" class="mobile-link text-2xl font-serif text-white hover:text-amber-500 tracking-widest">Products</a>
+        <a href="#accessories" class="mobile-link text-2xl font-serif text-white hover:text-amber-500 tracking-widest">Accessories</a>
+        <a href="#showroom" class="mobile-link text-2xl font-serif text-white hover:text-amber-500 tracking-widest">Showroom</a>
+        <button id="close-menu-btn" class="absolute top-8 right-8 text-white hover:text-amber-500">
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 z-0">
+            <!-- 画像パス修正: img/hero.jpg -->
+            <div class="w-full h-full absolute top-0 left-0 bg-cover bg-center animate-ken-burns"
+                 style="background-image: url('img/hero.jpg');">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-r from-gray-900 via-gray-900/40 to-transparent"></div>
+            <div class="absolute inset-0 bg-black/30"></div>
+            <!-- Mouse Interactive Layer -->
+            <div id="hero-glow" class="absolute inset-0 bg-gradient-to-tr from-amber-500/10 to-transparent mix-blend-overlay pointer-events-none transition-transform duration-100 ease-out"></div>
+        </div>
+        
+        <div class="relative z-10 container mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-9 md:col-start-1 text-center md:text-left">
+                
+                <p class="hero-text-enter text-amber-500 tracking-[0.4em] uppercase text-sm font-bold mb-6 flex items-center justify-center md:justify-start gap-3" style="transition-delay: 2.6s">
+                    <span class="w-8 h-[1px] bg-amber-500 inline-block"></span>
+                    Audio & Visual Meister
+                </p>
+                
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-8 leading-[1.3] tracking-tight drop-shadow-2xl">
+                    <span class="block overflow-hidden">
+                        <span class="hero-text-enter block" style="transition-delay: 2.8s">
+                            音楽を「再生」するのではなく、
+                        </span>
+                    </span>
+                    <span class="block overflow-hidden mt-2">
+                        <span class="hero-text-enter block text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-500" style="transition-delay: 3.1s">
+                            「伝える」ために。
+                        </span>
+                    </span>
+                </h1>
+                
+                <p class="hero-text-enter text-gray-200 text-lg md:text-xl leading-relaxed font-light mb-12 max-w-2xl" style="transition-delay: 3.4s">
+                    スペックやサイズを超えた「音の本質」と、<br class="hidden md:block"/>
+                    実際の生活空間で音楽がどう響くか。<br/>
+                    それがクリプトンのものづくりの原点です。
+                </p>
+                
+                <div class="hero-text-enter flex flex-col sm:flex-row gap-6 justify-center md:justify-start" style="transition-delay: 3.7s">
+                    <button class="group px-10 py-4 bg-amber-600/90 text-white hover:bg-amber-600 transition-all duration-300 uppercase tracking-widest text-sm relative overflow-hidden shadow-[0_0_20px_rgba(217,119,6,0.3)] hover:shadow-[0_0_30px_rgba(217,119,6,0.6)] border border-amber-600">
+                        <span class="relative z-10 flex items-center gap-2">
+                            Product Lineup <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="hero-text-enter absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce-slow" style="transition-delay: 4s">
+            <span class="text-[10px] uppercase tracking-widest text-gray-300">Scroll</span>
+            <div class="w-px h-12 bg-gradient-to-b from-amber-500 to-transparent"></div>
+        </div>
+    </header>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="py-32 bg-gray-950 relative overflow-hidden">
+        <!-- Interactive Background -->
+        <div id="philosophy-glow" class="absolute top-20 right-0 w-[600px] h-[600px] bg-amber-900/10 rounded-full blur-[100px] mix-blend-screen pointer-events-none transition-transform duration-100 ease-out"></div>
+
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-20">
+                <!-- Image -->
+                <div class="w-full md:w-1/2 reveal">
+                    <div class="relative group">
+                        <div class="absolute -top-6 -left-6 w-full h-full border border-amber-500/30 transition-all duration-700 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                        <div class="relative overflow-hidden shadow-2xl shadow-black/80">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-amber-900/40 to-transparent group-hover:opacity-0 transition-opacity duration-700 z-10"></div>
+                            <!-- 画像パス修正: img/worker.jpg -->
+                            <img src="img/worker.jpg" 
+                                 alt="KRIPTON Team" 
+                                 class="w-full h-auto object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105">
+                        </div>
+                        <!-- Float Text -->
+                        <div class="absolute -bottom-8 -right-8 bg-gray-900 p-8 shadow-xl border border-gray-800 z-20 hidden md:block text-right">
+                            <p class="font-serif text-2xl text-white">音は環境によって</p>
+                            <p class="font-serif text-2xl text-amber-500">完成する</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text -->
+                <div class="w-full md:w-1/2 reveal" style="transition-delay: 200ms">
+                    <h2 class="text-amber-500 text-xs font-bold tracking-[0.3em] uppercase mb-8 flex items-center gap-4">
+                        <span class="w-12 h-px bg-amber-500"></span>
+                        KRIPTON Philosophy
+                    </h2>
+                    <h3 class="text-3xl md:text-5xl font-serif font-bold text-white mb-10 leading-tight">
+                        スピーカー単体で<br>完結させない発想
+                    </h3>
+                    <p class="text-gray-400 leading-8 mb-6 text-justify font-light text-lg">
+                        多くのオーディオ製品は機器単体の性能を追求しますが、クリプトンは「音は環境によって完成する」と考えます。
+                        PCモニターや壁からの反射、机の振動など、特にデスクトップ環境では音質を損なう要因が数多く存在します。
+                    </p>
+                    <p class="text-gray-400 leading-8 mb-10 text-justify font-light text-lg">
+                        だからこそ私たちは、スピーカーだけでなく、<strong class="text-white border-b border-amber-500/50">設置角度・振動対策・反射音制御まで含めた“音環境全体”</strong>を設計します。
+                        アクセサリーは付属品ではなく、音を完成させるための重要な要素なのです。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-32 bg-gray-900 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-32 reveal">
+                <h2 class="text-4xl md:text-6xl font-serif font-bold text-white mb-6">Representative Products</h2>
+                <p class="text-gray-500 tracking-widest uppercase text-sm">クリプトンの代表商品</p>
+                <div class="w-px h-24 bg-gradient-to-b from-amber-500 to-transparent mx-auto mt-10"></div>
+            </div>
+
+            <!-- Product 1 -->
+            <div class="flex flex-col md:flex-row gap-20 items-center group mb-40 reveal">
+                <div class="w-full md:w-1/2 relative perspective-1000">
+                    <div class="absolute inset-0 bg-gradient-to-b from-gray-800 to-gray-950 rounded-full blur-[80px] opacity-40 transform scale-75 group-hover:scale-100 transition-transform duration-1000"></div>
+                    <div class="relative z-10 flex items-center justify-center tilt-card">
+                        <!-- 画像パス修正: img/ks-11gn.jpg (元 speaker3.png) -->
+                        <img src="img/ks-11gn.jpg" alt="KS-11GN" class="w-full max-w-md h-auto object-cover rounded-xl shadow-2xl border border-gray-800/50">
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 space-y-8">
+                    <div class="flex items-center gap-3 text-amber-500 mb-2">
+                        <i data-lucide="speaker" class="w-6 h-6"></i>
+                        <span class="text-xs font-bold tracking-[0.2em] uppercase">Compact Speaker</span>
+                    </div>
+                    <div>
+                        <h3 class="text-5xl md:text-6xl font-serif font-bold text-white mb-4 tracking-tight">KS-11GN</h3>
+                        <p class="text-xl md:text-2xl text-gray-400 font-serif italic font-light">環境を整え、音を完成させる</p>
+                    </div>
+                    <div class="w-full h-px bg-gradient-to-r from-amber-500 to-transparent opacity-50"></div>
+                    <p class="text-gray-400 leading-relaxed text-lg font-light">
+                        小型でありながら、豊かな低音と透明感のある音質を実現したスピーカーです。デスクトップに最適なサイズ感ながら、音楽の厚みやスケールをしっかりと感じられる設計。
+                    </p>
+                    <div class="flex items-center justify-between pt-4">
+                        <span class="text-lg font-light text-gray-500 font-serif tracking-widest">Compact Series</span>
+                        <button class="flex items-center gap-3 text-white px-8 py-4 border border-gray-700 hover:border-amber-500 transition-colors duration-300 group/btn">
+                            <span class="text-sm tracking-widest uppercase group-hover/btn:text-amber-500 transition-colors">View Details</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-amber-500 group-hover/btn:translate-x-2 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="flex flex-col md:flex-row-reverse gap-20 items-center group reveal">
+                <div class="w-full md:w-1/2 relative perspective-1000">
+                    <div class="absolute inset-0 bg-gradient-to-b from-gray-800 to-gray-950 rounded-full blur-[80px] opacity-40 transform scale-75 group-hover:scale-100 transition-transform duration-1000"></div>
+                    <div class="relative z-10 flex items-center justify-center tilt-card">
+                        <!-- 画像パス修正: img/ks-55hg.jpg (元 speaker2.png) -->
+                        <img src="img/ks-55hg.jpg" alt="KS-55HG" class="w-full max-w-md h-auto object-cover rounded-xl shadow-2xl border border-gray-800/50">
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 space-y-8">
+                    <div class="flex items-center gap-3 text-amber-500 mb-2">
+                        <i data-lucide="music" class="w-6 h-6"></i>
+                        <span class="text-xs font-bold tracking-[0.2em] uppercase">High Grade Model</span>
+                    </div>
+                    <div>
+                        <h3 class="text-5xl md:text-6xl font-serif font-bold text-white mb-4 tracking-tight">KS-55HG</h3>
+                        <p class="text-xl md:text-2xl text-gray-400 font-serif italic font-light">空間の奥行きと、感情まで描く</p>
+                    </div>
+                    <div class="w-full h-px bg-gradient-to-r from-amber-500 to-transparent opacity-50"></div>
+                    <p class="text-gray-400 leading-relaxed text-lg font-light">
+                        より高い解像度と音楽性を追求したハイグレードモデル。音の輪郭だけでなく、空間の奥行きや臨場感、さらには演奏者の意図や感情の動きまでを自然に描き出します。
+                    </p>
+                    <div class="flex items-center justify-between pt-4">
+                        <span class="text-lg font-light text-gray-500 font-serif tracking-widest">Reference Series</span>
+                        <button class="flex items-center gap-3 text-white px-8 py-4 border border-gray-700 hover:border-amber-500 transition-colors duration-300 group/btn">
+                            <span class="text-sm tracking-widest uppercase group-hover/btn:text-amber-500 transition-colors">View Details</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-amber-500 group-hover/btn:translate-x-2 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lineup Section -->
+    <section class="py-32 bg-gray-950 border-t border-gray-900">
+        <div class="container mx-auto px-6 text-center">
+            <span class="text-amber-500 text-xs font-bold tracking-[0.2em] uppercase mb-4 block">Lineup</span>
+            <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mb-20">KS-55HG Color Variations</h2>
+            
+            <div class="relative max-w-6xl mx-auto reveal">
+                <div class="absolute inset-0 border border-gray-800 transform translate-x-6 translate-y-6 -z-10"></div>
+                <div class="bg-gray-900 p-8 md:p-16 border border-gray-800 group hover:border-amber-500/30 transition-colors duration-500">
+                    <!-- 画像パス修正: img/lineup.jpg (元 speaker0.png) -->
+                    <img src="img/lineup.jpg" alt="Color Lineup" class="w-full h-auto object-cover rounded shadow-lg transform group-hover:scale-105 transition-transform duration-[1.5s]">
+                    <p class="text-gray-400 font-light mt-8 text-lg">インテリアに合わせて選べる、上質なカラーバリエーション</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessories Section -->
+    <section id="accessories" class="py-32 bg-gray-900 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-2/3 h-full bg-gradient-to-l from-gray-800/10 to-transparent pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="mb-24 reveal">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mb-8 leading-tight">音を完成させるための<br>アクセサリー思想</h2>
+                <p class="text-gray-400 leading-8 text-lg max-w-3xl">
+                    優れたスピーカーであるからこそ、設置環境の影響を正直に映し出します。適切なアクセサリーと組み合わせることで、そのポテンシャルは余すことなく引き出されます。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Acc 1 -->
+                <div class="group bg-gray-800/20 p-10 border border-gray-800 hover:border-amber-500/50 hover:bg-gray-800/40 transition-all duration-500 reveal">
+                    <div class="mb-8 text-amber-500 group-hover:-translate-y-2 transition-transform"><i data-lucide="layers" class="w-8 h-8"></i></div>
+                    <h3 class="text-2xl font-serif text-white mb-2 group-hover:text-amber-500 transition-colors">Slant Speaker Base</h3>
+                    <span class="text-xs text-gray-500 block mb-6">スラントスピーカーベース</span>
+                    <p class="text-gray-400 text-sm leading-relaxed">ゴムの木の廃材を活用した専用台座。スピーカーに最適な角度を与え、音を正確に耳へ届けると同時に、不要な振動を抑制。</p>
+                </div>
+                <!-- Acc 2 -->
+                <div class="group bg-gray-800/20 p-10 border border-gray-800 hover:border-amber-500/50 hover:bg-gray-800/40 transition-all duration-500 reveal" style="transition-delay: 150ms">
+                    <div class="mb-8 text-amber-500 group-hover:-translate-y-2 transition-transform"><i data-lucide="monitor" class="w-8 h-8"></i></div>
+                    <h3 class="text-2xl font-serif text-white mb-2 group-hover:text-amber-500 transition-colors">Tuning Panel</h3>
+                    <span class="text-xs text-gray-500 block mb-6">チューニングパネル</span>
+                    <p class="text-gray-400 text-sm leading-relaxed">デスクトップオーディオの敵となる「反射音」を制御。PC画面や壁からの余計な反射を抑えることでS/N比が向上。</p>
+                </div>
+                <!-- Acc 3 -->
+                <div class="group bg-gray-800/20 p-10 border border-gray-800 hover:border-amber-500/50 hover:bg-gray-800/40 transition-all duration-500 reveal" style="transition-delay: 300ms">
+                    <div class="mb-8 text-amber-500 group-hover:-translate-y-2 transition-transform"><i data-lucide="zap" class="w-8 h-8"></i></div>
+                    <h3 class="text-2xl font-serif text-white mb-2 group-hover:text-amber-500 transition-colors">Power Box</h3>
+                    <span class="text-xs text-gray-500 block mb-6">電源ボックス</span>
+                    <p class="text-gray-400 text-sm leading-relaxed">主力商品である電源ボックス。独自のフィルター回路と強固な制振構造により、機器本来のS/N比を取り戻します。</p>
+                    <!-- 画像パス修正: img/powerbox.jpg (元 powe_box.png) -->
+                    <img src="img/powerbox.jpg" class="mt-8 w-full h-48 object-cover rounded opacity-60 group-hover:opacity-100 transition-opacity duration-500 transform group-hover:scale-105">
+                </div>
+            </div>
+
+            <div class="text-center mt-24 reveal">
+                <p class="text-2xl font-serif text-white mb-8 italic">
+                    「音の良いスピーカーであればあるほど、<br class="md:hidden"/>環境を整える価値がある。」
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-20 text-gray-500 border-t border-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <span class="text-2xl font-serif font-bold text-white tracking-widest block mb-8">KRIPTON</span>
+                    <p class="text-sm leading-relaxed mb-8 font-serif">
+                        株式会社クリプトン<br>
+                        〒160-0022<br>
+                        東京都新宿区新宿 2-14-17
+                    </p>
+                </div>
+                <!-- Links (Simplified for demo) -->
+                <div>
+                    <h4 class="text-white font-serif mb-8 text-lg">Products</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#" class="hover:text-amber-500 transition-colors">Speakers</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition-colors">Accessories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-serif mb-8 text-lg">Contact</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#" class="hover:text-amber-500 transition-colors">Support</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition-colors">Inquiry</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-serif mb-8 text-lg">Newsletter</h4>
+                    <div class="flex border-b border-gray-700 pb-2">
+                        <input type="email" placeholder="Email Address" class="bg-transparent text-white w-full focus:outline-none placeholder-gray-600">
+                        <button class="text-amber-500 hover:text-white transition-colors">
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-900 pt-8 flex justify-between items-center text-xs tracking-wider">
+                <p>&copy; 2024 KRIPTON Co., Ltd.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* --- Opening Animation --- */
+            const loader = document.getElementById('loader');
+            const loaderBrand = document.getElementById('loader-brand');
+            const loaderLine = document.getElementById('loader-line');
+            const loaderSub = document.getElementById('loader-sub');
+            const heroTexts = document.querySelectorAll('.hero-text-enter');
+
+            // Sequence
+            setTimeout(() => {
+                loaderBrand.style.transform = 'translateY(0)';
+                loaderBrand.style.opacity = '1';
+                loaderBrand.style.transition = 'all 1s ease-out';
+            }, 100);
+
+            setTimeout(() => {
+                loaderLine.style.width = '100%';
+                loaderLine.style.transition = 'width 1s ease-out';
+            }, 800);
+
+            setTimeout(() => {
+                loaderSub.style.opacity = '1';
+                loaderSub.style.transition = 'opacity 1s ease-out';
+            }, 1500);
+
+            setTimeout(() => {
+                loader.classList.add('loaded'); // Slide up
+                
+                // Trigger Hero Text animations after loader lifts
+                setTimeout(() => {
+                    heroTexts.forEach(el => el.classList.add('visible'));
+                }, 500);
+            }, 2500);
+
+
+            /* --- Navbar Scroll Effect --- */
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-gray-950/90', 'backdrop-blur-md', 'shadow-2xl', 'py-4', 'border-b', 'border-gray-800');
+                    navbar.classList.remove('bg-transparent', 'py-8');
+                } else {
+                    navbar.classList.remove('bg-gray-950/90', 'backdrop-blur-md', 'shadow-2xl', 'py-4', 'border-b', 'border-gray-800');
+                    navbar.classList.add('bg-transparent', 'py-8');
+                }
+            });
+
+
+            /* --- Mobile Menu Toggle --- */
+            const menuBtn = document.getElementById('menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isOpen = mobileMenu.style.opacity === '1';
+                if (isOpen) {
+                    mobileMenu.style.opacity = '0';
+                    mobileMenu.style.pointerEvents = 'none';
+                    mobileMenu.classList.add('translate-x-full');
+                    mobileMenu.classList.remove('translate-x-0');
+                } else {
+                    mobileMenu.style.opacity = '1';
+                    mobileMenu.style.pointerEvents = 'auto';
+                    mobileMenu.classList.remove('translate-x-full');
+                    mobileMenu.classList.add('translate-x-0');
+                }
+            }
+
+            menuBtn.addEventListener('click', toggleMenu);
+            closeMenuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+
+            /* --- Scroll Reveal Animation --- */
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+
+            /* --- Mouse Parallax & 3D Tilt --- */
+            const heroGlow = document.getElementById('hero-glow');
+            const philosophyGlow = document.getElementById('philosophy-glow');
+            const tiltCards = document.querySelectorAll('.tilt-card');
+
+            document.addEventListener('mousemove', (e) => {
+                if (window.innerWidth < 768) return;
+
+                const x = (e.clientX / window.innerWidth - 0.5) * 20; // -10 to 10
+                const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+                // Background Glows
+                heroGlow.style.transform = `translate(${x * 2}px, ${y * 2}px)`;
+                philosophyGlow.style.transform = `translate(${x * -1}px, ${y * -1}px)`;
+
+                // Product 3D Tilt
+                tiltCards.forEach((card, index) => {
+                    // Alternate tilt direction for variety
+                    const factor = index % 2 === 0 ? 1 : -1;
+                    const rotateY = x * factor * 0.5;
+                    const rotateX = y * -0.5;
+                    card.style.transform = `perspective(1000px) rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
